@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Coffee Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <section class="card auth-card" id="authPage">
+        <h2>Login / Register</h2>
+
+        <div class="auth-form">
+            <input id="name" placeholder="Name (for register)">
+            <input id="email" placeholder="Email">
+            <input id="password" type="password" placeholder="Password">
+        </div>
+
+        <div class="auth-buttons">
+            <button onclick="register()">Register</button>
+            <button class="secondary" onclick="login()">Login</button>
+        </div>
+        <p id="authMessage"></p>
+    </section>
+
+    <section id="menuPage" class="page hidden">
+
+        <nav class="navbar">
+            <button onclick="scrollToSection('coffee')">Coffee</button>
+            <button onclick="scrollToSection('desserts')">Desserts</button>
+            <button class="logout" onclick="logout()">Logout</button>
+        </nav>
+
+        <main>
+            <section id="coffee">
+                <h2 class="section-title">Coffee</h2>
+
+                <div class="menu-grid">
+
+                    <div class="menu-item" onclick="openCoffeeModal('Espresso', 890, '/images/espresso.jpg')">
+                        <img src="images/espresso.jpg">
+                        <h3>Espresso</h3>
+                        <p>890 ₸</p>
+                    </div>
+
+                    <div class="menu-item" onclick="openCoffeeModal('Americano', 990, '/images/americano.jpg')">
+                        <img src="images/americano.jpg">
+                        <h3>Americano</h3>
+                        <p>990 ₸</p>
+                    </div>
+
+                    <div class="menu-item" onclick="openCoffeeModal('Cappuccino', 1290, '/images/cappuccino.jpg')">
+                        <img src="images/cappuccino.jpg">
+                        <h3>Cappuccino</h3>
+                        <p>1290 ₸</p>
+                    </div>
+
+                    <div class="menu-item" onclick="openCoffeeModal('Latte', 1190, '/images/latte.jpg')">
+                        <img src="images/latte.jpg">
+                        <h3>Latte</h3>
+                        <p>1190 ₸</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="desserts">
+                <h2 class="section-title">Desserts</h2>
+
+                <div class="menu-grid">
+
+                    <div class="menu-item">
+                        <img src="images/croissant.jpg">
+                        <h3>Croissant</h3>
+                        <p>1590 ₸</p>
+                        <button onclick="addItem('Croissant', 1590)">Add</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="images/donut.jpg">
+                        <h3>Donut</h3>
+                        <p>890 ₸</p>
+                        <button onclick="addItem('Donut', 890)">Add</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="images/cheesecake.jpg">
+                        <h3>Cheesecake</h3>
+                        <p>1890 ₸</p>
+                        <button onclick="addItem('Cheesecake', 1890)">Add</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="images/macarons.jpg">
+                        <h3>Macarons</h3>
+                        <p>1390 ₸</p>
+                        <button onclick="addItem('Macarons', 1390)">Add</button>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <button id="cartBtn" onclick="openCartModal()">
+            🧺 <span id="cartTotal">0 ₸</span>
+        </button>
+
+        <div id="coffeeModal" class="modal hidden">
+            <div class="modal-content">
+
+                <button class="close" onclick="closeCoffeeModal()">✕</button>
+
+                <img id="coffeeImage">
+                <h3 id="coffeeName"></h3>
+                <p id="coffeePrice"></p>
+
+                <h4>Add syrup:</h4>
+                <div class="syrups">
+                    <label><input type="radio" name="syrup" value=""> No syrup</label>
+                    <label><input type="radio" name="syrup" value="Caramel"> Caramel</label>
+                    <label><input type="radio" name="syrup" value="Hazelnut"> Hazelnut</label>
+                    <label><input type="radio" name="syrup" value="Chocolate"> Chocolate</label>
+                    <label><input type="radio" name="syrup" value="Popcorn"> Popcorn</label>
+                </div>
+
+                <button class="add-btn" onclick="addCoffeeWithSyrup()">Add to cart</button>
+
+            </div>
+        </div>
+
+        <div id="cartModal" class="modal hidden">
+            <div class="modal-content">
+
+                <button class="close" onclick="closeCartModal()">✕</button>
+
+                <h2>My Order</h2>
+                <p><strong>Name:</strong> <span id="userName"></span></p>
+
+                <ul id="cartList"></ul>
+
+                <p><strong>Total:</strong> <span id="totalKZT"></span> ₸</p>
+                <p><strong>Total in USD:</strong> <span id="totalUSD"></span> $</p>
+
+                <button class="order-btn" onclick="placeOrder()">Order</button>
+
+
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+</body>
+
+</html>

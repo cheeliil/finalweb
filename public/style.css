@@ -1,0 +1,264 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+button {
+    background: #6f4e37;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #b08968;
+}
+
+.auth-card {
+    max-width: 420px;
+    margin: 120px auto;
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    background: #ffffff;
+    text-align: center;
+}
+
+.auth-card h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: #2e2e2e;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.auth-form input {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #d0d0d0;
+    font-size: 15px;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: #6f4e37;
+    box-shadow: 0 0 0 2px rgba(111, 78, 55, 0.15);
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+}
+
+.auth-buttons button {
+    flex: 1;
+    padding: 14px 0;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+#authMessage {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #6f4e37;
+}
+
+body {
+    background: linear-gradient(135deg,
+            #f4f1ee 0%,
+            #efe7df 100%);
+}
+
+
+.hidden {
+    display: none;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #3e2a1f;
+    padding: 14px 24px;
+    display: flex;
+
+
+}
+
+.navbar button {
+    background: #6b4b35;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.logo {
+    color: #fff;
+    font-weight: 700;
+    margin-right: 16px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 24px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    margin-bottom: 60px;
+}
+
+.menu-item {
+    background: #fff;
+    border-radius: 20px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transition: transform .2s;
+}
+
+.menu-item:hover {
+    transform: translateY(-4px);
+}
+
+.menu-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+.menu-item h3 {
+    margin-bottom: 6px;
+}
+
+.menu-item p {
+    font-weight: 600;
+    color: #6b4b35;
+}
+
+.menu-item button {
+    margin-top: 10px;
+    background: #6b4b35;
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+#cartBtn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    border: none;
+    border-radius: 40px;
+    padding: 18px 26px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .2);
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: #fff;
+    width: 90%;
+    max-width: 520px;
+    border-radius: 24px;
+    padding: 24px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    background: #eee;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#coffeeModal img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 12px;
+}
+
+.syrups label {
+    display: block;
+    padding: 8px 0;
+}
+
+.add-btn {
+    margin-top: 16px;
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    padding: 14px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#cartList {
+    list-style: none;
+    margin: 16px 0;
+}
+
+#cartList li {
+    background: #f7f7f7;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.order-btn {
+    margin-top: 16px;
+    width: 100%;
+    border: none;
+    border-radius: 24px;
+    padding: 16px;
+    font-size: 18px;
+}
